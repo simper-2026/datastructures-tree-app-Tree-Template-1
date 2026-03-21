@@ -12,6 +12,11 @@
 <input @bind="newValue" @bind:event="oninput" @onkeydown="HandleKeyDown" placeholder="Enter a number" />
 <button @onclick="AddValue">Add to Tree</button>
 
+<div class="mt-3">
+    <p>InOrder Traversal: @tree.InOrder()</p>
+    <p>Tree Height: @tree.Height()</p>
+</div>
+
 @if (postrender){
     <MermaidDiagram Definition=@treediagram  />
 }
