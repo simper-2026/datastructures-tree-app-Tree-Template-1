@@ -8,26 +8,34 @@ namespace TreeApp.Models
 
         public void Insert(int value)
         {
-            Root = InsertRecursive(Root, value);
+            Root = InsertRecursive(Root, value, null);
         }
 
-        private Node InsertRecursive(Node? node, int value)
+        private Node InsertRecursive(Node? node, int value, Node? parent)
         {
             if (node == null)
             {
-                return new Node(value);
+                return new Node(value, parent: parent);
             }
 
             if (value < node.Value)
             {
-                node.Left = InsertRecursive(node.Left, value);
+                node.Left = InsertRecursive(node.Left, value, node);
             }
             else if (value > node.Value)
             {
-                node.Right = InsertRecursive(node.Right, value);
+                node.Right = InsertRecursive(node.Right, value, node);
             }
 
+            UpdateHeight(node);
             return node;
+        }
+
+        private void UpdateHeight(Node node)
+        {
+            int leftHeight = node.Left?.Height ?? -1;
+            int rightHeight = node.Right?.Height ?? -1;
+            node.Height = Math.Max(leftHeight, rightHeight) + 1;
         }
 
         public string InOrder()
