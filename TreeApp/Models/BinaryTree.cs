@@ -27,8 +27,81 @@ namespace TreeApp.Models
                 node.Right = InsertRecursive(node.Right, value, node);
             }
 
+            return Rebalance(node);
+        }
+
+        private Node Rebalance(Node node)
+        {
             UpdateHeight(node);
+            int balance = GetBalance(node);
+
+            // Left Heavy
+            if (balance > 1)
+            {
+                if (GetBalance(node.Left) < 0)
+                {
+                    node.Left = RotateLeft(node.Left!);
+                }
+                return RotateRight(node);
+            }
+
+            // Right Heavy
+            if (balance < -1)
+            {
+                if (GetBalance(node.Right) > 0)
+                {
+                    node.Right = RotateRight(node.Right!);
+                }
+                return RotateLeft(node);
+            }
+
             return node;
+        }
+
+        private int GetBalance(Node? node)
+        {
+            if (node == null) return 0;
+            return (node.Left?.Height ?? -1) - (node.Right?.Height ?? -1);
+        }
+
+        private Node RotateRight(Node z)
+        {
+            Node y = z.Left!;
+            Node? t3 = y.Right;
+
+            y.Right = z;
+            z.Left = t3;
+
+            // Update parents
+            y.Parent = z.Parent;
+            z.Parent = y;
+            if (t3 != null) t3.Parent = z;
+
+            // Update heights
+            UpdateHeight(z);
+            UpdateHeight(y);
+
+            return y;
+        }
+
+        private Node RotateLeft(Node z)
+        {
+            Node y = z.Right!;
+            Node? t2 = y.Left;
+
+            y.Left = z;
+            z.Right = t2;
+
+            // Update parents
+            y.Parent = z.Parent;
+            z.Parent = y;
+            if (t2 != null) t2.Parent = z;
+
+            // Update heights
+            UpdateHeight(z);
+            UpdateHeight(y);
+
+            return y;
         }
 
         private void UpdateHeight(Node node)
