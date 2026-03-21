@@ -156,6 +156,8 @@ namespace TreeApp.Models
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("graph TD");
             
+            DefineNodesRecursive(Root, sb);
+
             int phantomCounter = 0;
             int edgeIndex = 0;
             List<string> styles = new List<string>();
@@ -168,6 +170,14 @@ namespace TreeApp.Models
             }
 
             return sb.ToString();
+        }
+
+        private void DefineNodesRecursive(Node? node, StringBuilder sb)
+        {
+            if (node == null) return;
+            sb.AppendLine($"    {node.Value}[\"{node.Value} (h:{node.Height})\"]");
+            DefineNodesRecursive(node.Left, sb);
+            DefineNodesRecursive(node.Right, sb);
         }
 
         private void ToMermaidRecursive(Node node, StringBuilder sb, ref int phantomCounter, ref int edgeIndex, List<string> styles)
